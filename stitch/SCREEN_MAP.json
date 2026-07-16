@@ -1,0 +1,29 @@
+[
+  {
+    "screenId": "8029103a5172482fa05b67e29debfff0",
+    "name": "Game Canvas - Play Canvas Game",
+    "type": "game",
+    "description": "Game Canvas ProductSpec surface",
+    "surfaceIds": [
+      "SURF_GAME_CANVAS"
+    ]
+  },
+  {
+    "screenId": "925b3567fe2e43da949b5d71548e702e",
+    "name": "Play Page - Play Canvas Game",
+    "type": "game",
+    "description": "Play Page ProductSpec surface",
+    "surfaceIds": [
+      "SURF_PLAY_PAGE"
+    ]
+  },
+  {
+    "screenId": "31334604742d4d7ca96f2142a23b9d30",
+    "name": "Status Panel - Play Canvas Game",
+    "type": "app-screen",
+    "description": "Status Panel ProductSpec surface",
+    "surfaceIds": [
+      "SURF_STATUS_PANEL"
+    ]
+  }
+]

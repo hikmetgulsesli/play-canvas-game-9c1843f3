@@ -1,0 +1,29 @@
+[
+  {
+    "screenId": "8029103a5172482fa05b67e29debfff0",
+    "title": "Game Canvas - Play Canvas Game",
+    "htmlFile": "8029103a5172482fa05b67e29debfff0.html",
+    "deviceType": "DESKTOP",
+    "surfaceIds": [
+      "SURF_GAME_CANVAS"
+    ]
+  },
+  {
+    "screenId": "925b3567fe2e43da949b5d71548e702e",
+    "title": "Play Page - Play Canvas Game",
+    "htmlFile": "925b3567fe2e43da949b5d71548e702e.html",
+    "deviceType": "DESKTOP",
+    "surfaceIds": [
+      "SURF_PLAY_PAGE"
+    ]
+  },
+  {
+    "screenId": "31334604742d4d7ca96f2142a23b9d30",
+    "title": "Status Panel - Play Canvas Game",
+    "htmlFile": "31334604742d4d7ca96f2142a23b9d30.html",
+    "deviceType": "DESKTOP",
+    "surfaceIds": [
+      "SURF_STATUS_PANEL"
+    ]
+  }
+]

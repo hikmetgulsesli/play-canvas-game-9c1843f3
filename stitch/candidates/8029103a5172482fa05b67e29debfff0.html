@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Canvas - Play Canvas Game</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e5e1e4",
+                        "inverse-surface": "#e5e1e4",
+                        "on-secondary-container": "#ddcdff",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-surface": "#e5e1e4",
+                        "on-tertiary-container": "#be003d",
+                        "background": "#131315",
+                        "secondary-container": "#7000ff",
+                        "inverse-primary": "#006970",
+                        "primary-container": "#00f0ff",
+                        "inverse-on-surface": "#313032",
+                        "surface-tint": "#00dbe9",
+                        "tertiary": "#fff3f3",
+                        "surface-bright": "#39393b",
+                        "on-tertiary-fixed": "#40000f",
+                        "on-primary-fixed": "#002022",
+                        "on-surface-variant": "#b9cacb",
+                        "on-secondary-fixed": "#23005b",
+                        "surface": "#131315",
+                        "tertiary-fixed": "#ffdadb",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-fixed-variant": "#91002d",
+                        "surface-variant": "#353437",
+                        "surface-container-low": "#1c1b1d",
+                        "error": "#ffb4ab",
+                        "secondary": "#d1bcff",
+                        "surface-container": "#201f21",
+                        "tertiary-container": "#ffcdd0",
+                        "on-error": "#690005",
+                        "outline-variant": "#3b494b",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#006970",
+                        "primary": "#dbfcff",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-primary": "#00363a",
+                        "surface-container-lowest": "#0e0e10",
+                        "outline": "#849495",
+                        "surface-container-highest": "#353437",
+                        "primary-fixed": "#7df4ff",
+                        "surface-dim": "#131315",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "tertiary-fixed-dim": "#ffb2b8",
+                        "on-tertiary": "#67001d",
+                        "on-secondary": "#3c0090",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#2a2a2c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "panel-padding": "20px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "status-number": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "display": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "status-number": ["14px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #131315;
+            color: #e5e1e4;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scanline-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 0, 0, 0.1) 51%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .scanline-btn:hover::after {
+            opacity: 1;
+        }
+
+        .game-canvas-container {
+            background: rgba(10, 10, 12, 0.7);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-screen relative">
+<!-- Top Navigation Anchor (Suppressed for immersive game canvas, but structure acknowledged) -->
+<!-- Game Canvas Surface -->
+<div class="absolute inset-0 flex items-center justify-center p-margin-desktop" data-surface-id="SURF_GAME_CANVAS">
+<!-- The Canvas Container (Glassmorphism Card) -->
+<div class="game-canvas-container relative w-full h-full max-w-7xl mx-auto rounded-xl flex items-center justify-center overflow-hidden">
+<!-- Simulated background for the game canvas before start -->
+<div class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" data-alt="A highly detailed conceptual rendering of a futuristic neon city skyline at night, serving as a video game background. The scene is bathed in vibrant electric cyan and deep violet neon lights, reflecting off sleek, dark metallic structures and rain-slicked surfaces. The aesthetic is dark, moody, and highly technical, blending minimalism with cyberpunk elements. High contrast lighting with localized glows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCdkUC1RrKQrqnZidai7y3XXyx1CTQW9oWE_n-RtgBFSdKypdDPxzJqGRy65A85bvyQQA5L8CuGMu-EIMGy8XIppG3udp3jROV133FODlr_Ghepa9bYMDJvBxUtDMZTABBhW5dsr3HGu4jNkZEAPgobdpHIpxQv3iI2XkZDQ0xHrM6Hr0DMfTQPARCBiiHsGnyCQapOxafSsXFUCgdImxv_HbUFe6Cr6DX8Lx4ivU1KGTXn0cM5ZHIq6fxPOfW_KrVoGomvr2MtHWe5')"></div>
+<!-- Start Game Button -->
+<button class="scanline-btn relative z-10 bg-primary-container text-black font-label-caps text-label-caps px-8 py-4 rounded DEFAULT drop-shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:scale-105 transition-transform duration-150 uppercase tracking-widest border border-transparent hover:border-white/20" data-action="ACT_START_GAME">
+                Start Game
+            </button>
+<!-- Technical HUD Accents -->
+<div class="absolute top-panel-padding left-panel-padding text-primary-container/50 font-label-caps text-label-caps pointer-events-none">SYS.RDY // 01</div>
+<div class="absolute bottom-panel-padding right-panel-padding text-primary-container/50 font-label-caps text-label-caps pointer-events-none">AWT.INPUT</div>
+<!-- Corner brackets -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary-container/40 m-panel-padding rounded-tl"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary-container/40 m-panel-padding rounded-tr"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary-container/40 m-panel-padding rounded-bl"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary-container/40 m-panel-padding rounded-br"></div>
+</div>
+</div>
+</body></html>

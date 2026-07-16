@@ -1,0 +1,231 @@
+{
+  "generatedAt": "2026-07-16T19:11:32.769Z",
+  "screenCount": 3,
+  "screens": {
+    "31334604742d4d7ca96f2142a23b9d30": {
+      "screenId": "31334604742d4d7ca96f2142a23b9d30",
+      "materialSymbolsRequired": true,
+      "sections": [],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Start Game",
+          "classes": [
+            "w-full",
+            "relative",
+            "overflow-hidden",
+            "group",
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-label-caps",
+            "text-label-caps",
+            "uppercase",
+            "py-3",
+            "px-6",
+            "rounded",
+            "drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]",
+            "hover:bg-primary",
+            "transition-all",
+            "duration-300",
+            "scanline",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2"
+          ],
+          "icon": "play_arrow",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "wifi",
+        "play_arrow"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Inter",
+        "Space Grotesk",
+        "JetBrains Mono"
+      ],
+      "layoutHints": {
+        "gridCols": 2,
+        "flexDirection": "col",
+        "gap": "2"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "Start Game",
+          "icon": "play_arrow",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [],
+      "title": "Status Panel - Play Canvas Game"
+    },
+    "8029103a5172482fa05b67e29debfff0": {
+      "screenId": "8029103a5172482fa05b67e29debfff0",
+      "materialSymbolsRequired": false,
+      "sections": [],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Start Game",
+          "classes": [
+            "scanline-btn",
+            "relative",
+            "z-10",
+            "bg-primary-container",
+            "text-black",
+            "font-label-caps",
+            "text-label-caps",
+            "px-8",
+            "py-4",
+            "rounded",
+            "DEFAULT",
+            "drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]",
+            "hover:scale-105",
+            "transition-transform",
+            "duration-150",
+            "uppercase",
+            "tracking-widest",
+            "border",
+            "border-transparent",
+            "hover:border-white/20"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Inter",
+        "JetBrains Mono",
+        "Space Grotesk"
+      ],
+      "layoutHints": {},
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "Start Game",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [],
+      "title": "Game Canvas - Play Canvas Game"
+    },
+    "925b3567fe2e43da949b5d71548e702e": {
+      "screenId": "925b3567fe2e43da949b5d71548e702e",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "flex",
+            "justify-between",
+            "items-start",
+            "w-full"
+          ],
+          "childCount": 16
+        },
+        {
+          "tag": "main",
+          "layout": "flex-row",
+          "classes": [
+            "flex-1",
+            "flex",
+            "items-center",
+            "justify-center",
+            "relative",
+            "w-full",
+            "h-full",
+            "my-gutter"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "footer",
+          "layout": "flex-row",
+          "classes": [
+            "flex",
+            "justify-end",
+            "w-full"
+          ],
+          "childCount": 1
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Start Game",
+          "classes": [
+            "btn-primary",
+            "font-headline-lg",
+            "text-headline-lg",
+            "px-12",
+            "py-6",
+            "rounded-lg",
+            "uppercase",
+            "tracking-wider",
+            "flex",
+            "items-center",
+            "gap-4"
+          ],
+          "icon": "play_arrow",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "terminal",
+        "play_arrow"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Inter",
+        "JetBrains Mono",
+        "Space Grotesk"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "2"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "Start Game",
+          "icon": "play_arrow",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [],
+      "title": "Play Page - Play Canvas Game"
+    }
+  }
+}
